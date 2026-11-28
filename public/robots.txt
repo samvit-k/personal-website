@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://samvit-k.github.io/personal-website/sitemap-index.xml
+Sitemap: https://samvitkundapur.me/sitemap-index.xml

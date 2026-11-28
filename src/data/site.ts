@@ -11,7 +11,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/samvit-kundapur',
 };
 
-/** Prefixes a root-relative path with the deploy base (e.g. /personal-website). */
+/** Prefixes a root-relative path with Astro's `base` (empty when served from the domain root). */
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path: string) => `${base}${path}`;
 
