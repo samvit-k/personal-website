@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Projects" description="Projects by Samvit Kundapur in machine learning, retrieval-augmented generation and full-stack engineering.">
+  <h1>Projects</h1>
+  <div class="page-list">
+    <ProjectList projects={projects} headingLevel="h2" />
+  </div>
+</Base>

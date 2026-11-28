@@ -1,0 +1,28 @@
+---
+import { url } from '../../data/site';
+// The writing index is only generated once a published post exists.
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../data/writing';
+
+export async function getStaticPaths() {
+  const { posts } = await import('../../data/writing');
+  return posts.length ? [{ params: { index: undefined } }] : [];
+}
+
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title="Writing" description="Writing by Samvit Kundapur on engineering projects, research and lessons learned.">
+  <h1>Writing</h1>
+  <ul class="projects section">
+    {posts.map(({ id, data }) => (
+      <li class="project">
+        <time class="when meta" datetime={data.date.toISOString()}>{fmt(data.date)}</time>
+        <div>
+          <h2><a href={url(`/writing/${id}/`)}>{data.title}</a></h2>
+          <p>{data.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>

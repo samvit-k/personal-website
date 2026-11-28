@@ -1,0 +1,82 @@
+# Web résumé. Each top-level key is a section, rendered by `order`.
+# The Projects section (order 3) is generated from src/content/projects (resumeBullets).
+# Keep wording in sync with public/resume.pdf.
+
+education:
+  title: Education
+  order: 1
+  entries:
+    - org: University of California, San Diego
+      role: B.S. in Computer Science
+      location: La Jolla, CA
+      dates: Expected June 2029
+    - org: Washington High School
+      role: High School Diploma
+      location: Fremont, CA
+      dates: June 2026
+
+experience:
+  title: Experience
+  order: 2
+  entries:
+    - org: University of Michigan
+      role: Undergraduate Research Assistant
+      location: Flint, MI
+      dates: June 2026 – Present
+      bullets:
+        - Developed a GraphRAG pipeline using Python, Slurm, and Hugging Face to synthesize multi-document information into user-personalized summaries.
+        - Built preprocessing infrastructure for UserDB using Pandas, NumPy, and Ollama, combining two distinct datasets to generate a database composed of synthetic personas for personalized retrieval.
+        - Designed a summarization evaluation framework that tracks provenance and preserves contrasting entity relationships by adapting 30+ benchmarks.
+    - org: Eightfold AI
+      role: Software Engineering Intern
+      location: Santa Clara, CA
+      dates: May 2024 – Aug. 2025
+      bullets:
+        - Built 27 MCP tools using Python and the Anthropic API to expose configuration files, AWS S3 logs, and Microsoft Azure data, enabling support engineers to quickly diagnose ticket issues.
+        - Developed an analytics platform using Pandas, JavaScript, and SQL to analyze the mapping between Jira tickets and support teams, identifying routing issues and reducing ticket resolution time.
+        - Authored design documentation, presented results to senior leadership, and collaborated with the support automation team to implement technical solutions.
+    - org: Code Ninjas
+      role: Coding Instructor
+      location: Union City, CA
+      dates: Dec. 2025 – June 2026
+      bullets:
+        - Coached a FIRST LEGO League team, guiding students through programming, setting technical objectives, and communicating their progress with parents.
+        - Planned and led five software workshops in Python and C#, incorporating mini-projects, activities, and discussions to promote student development.
+        - Coordinated with management to design a broader software curriculum spanning web development and introductory machine learning.
+    - org: Aspiring Scholars Directed Research Program (ASDRP)
+      role: Machine Learning Research Intern
+      location: Fremont, CA
+      dates: Aug. 2023 – Jan. 2024
+      bullets:
+        - Developed an algorithm using OpenAI API and Python to detect satirical headlines in complex datasets, improving classification accuracy.
+        - Collaborated with a 4-person research team to design, refine, and validate the model for robust performance across diverse documents.
+        - Presented results to 60+ researchers, driving internal awareness and adoption of the detection tool.
+
+activities:
+  title: Teaching & Activities
+  order: 4
+  entries:
+    - org: CSES Innovate, UC San Diego
+      role: Researcher
+      location: La Jolla, CA
+      dates: Oct. 2026 – Present
+    - org: The Wealthy Loom Project, Udemy
+      url: https://www.udemy.com/user/the-wealthy-loom-project/
+      role: Course Creator & Instructor
+      location: Fremont, CA
+      dates: Apr. 2025 – Present
+
+skills:
+  title: Technical Skills
+  order: 5
+  skills:
+    - label: Languages
+      items: Python, Java, SQL, JavaScript, HTML/CSS, R
+    - label: AI/ML
+      items: RAG, LLM Agents, Multi-Agent Systems, MCP, YOLO, OpenCV, Ollama
+    - label: Frameworks
+      items: React, Flask, FastAPI, REST APIs
+    - label: Developer Tools
+      items: Git, Docker, AWS, Microsoft Azure, Linux, VS Code
+    - label: Libraries
+      items: Pandas, NumPy, Matplotlib, PyTorch, TensorFlow

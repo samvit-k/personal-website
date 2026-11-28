@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site, resumePdf, url } from '../data/site';
+
+const sections = (await getCollection('resume')).map((s) => s.data);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+// Projects are generated from the project pages and slot in at order 3.
+type Row = { kind: 'yaml'; order: number; data: (typeof sections)[number] } | { kind: 'projects'; order: number };
+const rows: Row[] = [
+  ...sections.map((data) => ({ kind: 'yaml' as const, order: data.order, data })),
+  { kind: 'projects' as const, order: 3 },
+].sort((a, b) => a.order - b.order);
+---
+
+<Base title="Résumé" description="Résumé of Samvit Kundapur: education, software and ML engineering experience, projects and skills.">
+  <div class="resume-head">
+    <div>
+      <h1><span class="no-print">Résumé</span><span class="print-only">{site.name}</span></h1>
+      <p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>{' · '}
+        <a href={site.linkedin}>linkedin.com/in/samvit-kundapur</a>{' · '}
+        <a href={site.github}>github.com/samvit-k</a>
+      </p>
+    </div>
+    {resumePdf && <a class="button no-print" href={resumePdf} download="Samvit-Kundapur-Resume.pdf">Download PDF</a>}
+  </div>
+
+  {rows.map((row) =>
+    row.kind === 'projects' ? (
+      <section class="section" aria-labelledby="projects">
+        <h2 class="label" id="projects">Projects</h2>
+        {projects.map(({ id, data }) => (
+          <div class="entry">
+            <div class="entry-head">
+              <h3><a href={url(`/projects/${id}/`)}>{data.title}</a></h3>
+              <span class="meta">{data.dates}</span>
+            </div>
+            <div class="entry-sub"><span>{data.context ? `${data.context} · ` : ''}{data.stack.slice(0, 5).join(', ')}</span></div>
+            {data.resumeBullets.length > 0 && <ul>{data.resumeBullets.map((b) => <li>{b}</li>)}</ul>}
+          </div>
+        ))}
+      </section>
+    ) : (
+      <section class="section" aria-labelledby={`r-${row.order}`}>
+        <h2 class="label" id={`r-${row.order}`}>{row.data.title}</h2>
+        {row.data.entries?.map((e) => (
+          <div class="entry">
+            <div class="entry-head">
+              <h3>{e.url ? <a href={e.url}>{e.org}</a> : e.org}</h3>
+              {e.dates && <span class="meta">{e.dates}</span>}
+            </div>
+            {(e.role || e.location) && (
+              <div class="entry-sub"><span>{e.role}</span><span>{e.location}</span></div>
+            )}
+            {e.bullets.length > 0 && <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>}
+          </div>
+        ))}
+        {row.data.skills && (
+          <dl class="skills">
+            {row.data.skills.map((s) => (
+              <>
+                <dt>{s.label}</dt>
+                <dd>{s.items}</dd>
+              </>
+            ))}
+          </dl>
+        )}
+      </section>
+    ),
+  )}
+</Base>

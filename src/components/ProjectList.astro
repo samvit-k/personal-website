@@ -1,0 +1,32 @@
+---
+import { url } from '../data/site';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { projects, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<ul class="projects">
+  {projects.map(({ id, data }) => (
+    <li class="project">
+      <div class="when meta">{data.dates}</div>
+      <div>
+        <H>
+          <a href={url(`/projects/${id}/`)}>{data.title}</a>
+          {data.context && <span class="context"> · {data.context}</span>}
+        </H>
+        <p>{data.summary}</p>
+        <div class="stack meta">{data.stack.join(' · ')}</div>
+        <ul class="inline-links" aria-label={`${data.title} links`}>
+          <li><a class="arrow" href={url(`/projects/${id}/`)}>Details<span class="visually-hidden"> about {data.title}</span></a></li>
+          {data.demo && <li><a class="ext" href={data.demo}>{data.demoLabel}</a></li>}
+          {data.repo && <li><a class="ext" href={data.repo}>Code</a></li>}
+        </ul>
+      </div>
+    </li>
+  ))}
+</ul>
