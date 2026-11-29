@@ -11,7 +11,6 @@ order: 3
 resumeBullets:
   - Built a claim-level evidence graph that extracts findings from research PDFs with Gemini and labels pairs of claims as supporting, contradicting, or not comparable.
   - Required the model to cite sentence IDs instead of quoting, rebuilding every quote from stored PDF text and discarding judgments without citations from both papers.
-  - Matched claims across papers with pgvector embeddings and deployed the React and FastAPI app on Vercel.
 ---
 
 ## Why?
